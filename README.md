@@ -1,6 +1,6 @@
-# HoMM 5 по локальной сети через Tailscale / Headscale
+# HoMM 5 по локальной сети для 2 игроков через Tailscale / Headscale
 
-Небольшой UDP-прокси на Python для локальной сети *Heroes of Might and Magic V* через [Tailscale](https://tailscale.com/) или свой [Headscale](https://github.com/juanfont/headscale).
+Небольшой UDP-прокси на Python для эмуляции локальной сети *Heroes of Might and Magic V* через [Tailscale](https://tailscale.com/) или свой [Headscale](https://github.com/juanfont/headscale).
 
 Подробная настройка только прокси на двух ПК: [README_SETUP.md](README_SETUP.md).
 
@@ -9,6 +9,8 @@
 ## Зачем это нужно
 
 В «Героях 5» поиск игры в ЛС идёт через UDP **broadcast** на порту **8889**. Tailscale работает на уровне L3 и не передаёт broadcast. Скрипт перехватывает трафик игры, отправляет его как unicast второму игроку по Tailscale (данные идут на порт **8890**, то есть `8889 + 1`).
+
+Утилиты по типу hamachi и radmin вносят задержки и недоступны для некоторых провайдеров в РФ и пользователей мобильного интеренета.
 
 ---
 
